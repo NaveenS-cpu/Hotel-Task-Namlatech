@@ -32,6 +32,7 @@ export async function setupDatabase() {
     await addDummyData();
     console.log("Dummy data added to the database");
   }
+  console.log(`Connected to PostgreSQL database ${process.env.PGDATABASE}`);
 }
 
 async function addDummyData() {
