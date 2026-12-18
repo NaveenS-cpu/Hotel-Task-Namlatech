@@ -5,7 +5,7 @@ import { Helmet } from "react-helmet-async";
 import Field from "../components/Field";
 import { login, selectUser } from "../redux/authSlice";
 
-// demo accounts from server/data/users.js
+// demo accounts from backend/data/users.js
 const demoAccounts = {
   user: { email: "guest@jdz.test", password: "guest123" },
   admin: { email: "admin@jdz.test", password: "admin123" },

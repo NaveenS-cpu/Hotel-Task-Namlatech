@@ -8,9 +8,6 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-
-# data saved by the dummy backend
-server/db.json
 dist
 dist-ssr
 *.local
