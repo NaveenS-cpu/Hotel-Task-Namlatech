@@ -1,21 +1,27 @@
 # JD'z Hotels
 
-A hotel booking app made with React and Redux, with a small dummy backend made with Node and Express.
+A hotel booking app made with React and Redux, with a backend made with Node, Express and PostgreSQL.
 
 ## Folders
 
 ```
 frontend/   React + Redux app (Vite)
-backend/    dummy Express API with dummy data
+backend/    Express API that saves data in PostgreSQL
 demo video/ video of the project running
 ```
 
 ## Run the project
 
+1. Install PostgreSQL and remember the password of the `postgres` user.
+2. Copy `backend/.env.example` to `backend/.env` and put your PostgreSQL password in it.
+3. Run:
+
 ```
 npm install
 npm run dev
 ```
+
+The first time the backend starts, it creates the `jdz_hotels` database, the tables from `backend/schema.sql` and adds the dummy data.
 
 `npm install` in the main folder also installs the packages of `frontend` and `backend`. `npm run dev` starts both:
 
@@ -28,9 +34,14 @@ Open http://localhost:5173 in the browser. Calls to `/api` go to the backend.
 
 `demo video/JDz-Hotels-demo-video.mp4` shows the project running: code in VS Code, `npm run dev` starting the backend and frontend, then booking, login and add/edit/delete hotel in the browser.
 
-## Dummy backend
+## Backend and database
 
-The backend is one file, `backend/server.js`. There is no database. The dummy hotels, reviews and users in `backend/data` are kept in memory, so all changes go back to the dummy data when the server restarts. It only has the APIs the frontend needs.
+- `backend/server.js` - the API routes, they run SQL queries with the `pg` package
+- `backend/db.js` - connects to PostgreSQL, makes the database and tables and adds the dummy data
+- `backend/schema.sql` - tables: `hotels`, `users`, `bookings`, `reviews`
+- `backend/data` - dummy hotels, reviews and users that are added the first time
+
+All changes (new hotels, edits, deletes, users, bookings, reviews, saved hotels) are saved in PostgreSQL, so they stay after the server restarts. To start again with the dummy data, drop the `jdz_hotels` database and start the backend.
 
 | Method | URL | What it does |
 |---|---|---|
@@ -59,7 +70,7 @@ Demo admin and guest accounts are in `backend/data/users.js`. The login page als
 | Add, edit, delete hotels | No | Yes |
 | See all bookings | No | Yes |
 
-Login is only for demo. Passwords are kept as plain text in the dummy backend, so do not use a real password.
+Login is only for demo. Passwords are saved as plain text in the database, so do not use a real password.
 
 ## Features
 
