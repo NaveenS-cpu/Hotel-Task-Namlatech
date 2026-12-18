@@ -9,9 +9,5 @@ export function loadData() {
 }
 
 export function saveData(data) {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-  } catch {
-    alert("Browser storage is full. Please delete some hotels.");
-  }
+  localStorage.setItem(key, JSON.stringify(data));
 }

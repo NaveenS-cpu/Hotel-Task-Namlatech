@@ -3,11 +3,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Field from "../components/Field";
-import demoUsers from "../data/users";
 import { login, selectUser } from "../redux/authSlice";
 
+// demo accounts from server/data/users.js
+const demoAccounts = {
+  user: { email: "guest@jdz.test", password: "guest123" },
+  admin: { email: "admin@jdz.test", password: "admin123" },
+};
+
 function Login() {
-  const users = useSelector((state) => state.auth.users);
   const currentUser = useSelector(selectUser);
   const dispatch = useDispatch();
   const location = useLocation();
@@ -25,26 +29,18 @@ function Login() {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const user = users.find(
-      (item) =>
-        item.email === form.email.trim().toLowerCase() &&
-        item.password === form.password
-    );
-
-    if (!user) {
-      setError("Email or password is wrong");
-      return;
+    try {
+      await dispatch(login({ email: form.email.trim().toLowerCase(), password: form.password }));
+    } catch (err) {
+      setError(err.message);
     }
-
-    dispatch(login(user.id));
   };
 
   const fillDemo = (role) => {
-    const user = demoUsers.find((item) => item.role === role);
-    setForm({ email: user.email, password: user.password });
+    setForm(demoAccounts[role]);
     setError("");
   };
 

@@ -28,8 +28,8 @@ function MyBookings() {
   const myBookings = bookings.filter((booking) => booking.userId === user.id);
   const tabBookings = myBookings.filter((booking) => getTab(booking) === tab);
 
-  const handleCancel = () => {
-    dispatch(cancelBooking(selected.id));
+  const handleCancel = async () => {
+    await dispatch(cancelBooking(selected.id));
     setSelected(null);
     setShowSuccess(true);
   };

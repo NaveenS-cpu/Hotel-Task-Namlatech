@@ -16,16 +16,13 @@ const store = configureStore({
   },
 });
 
-// save the data in the browser so it stays after refresh
+// hotels, users, bookings and reviews come from the server,
+// only the logged in user and the trip dates are kept in the browser
 store.subscribe(() => {
-  const { hotel, auth, booking, review, search } = store.getState();
+  const { auth, search } = store.getState();
 
   saveData({
-    hotels: hotel.hotels,
-    users: auth.users,
     currentUserId: auth.currentUserId,
-    bookings: booking.bookings,
-    reviews: review.reviews,
     trip: search.trip,
   });
 });

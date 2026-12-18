@@ -18,8 +18,8 @@ function EditHotel() {
 
   if (!hotel) return <NotFound />;
 
-  const handleUpdate = (updatedHotel) => {
-    dispatch(updateHotel(updatedHotel));
+  const handleUpdate = async (updatedHotel) => {
+    await dispatch(updateHotel(updatedHotel));
     setShowSuccess(true);
   };
 

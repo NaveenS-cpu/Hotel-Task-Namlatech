@@ -1,27 +1,49 @@
 import { createSlice } from "@reduxjs/toolkit";
-import dummyHotels from "../data/hotels";
-import { loadData } from "./storage";
+import { deleteData, getData, postData, putData } from "../api";
 
 const hotelSlice = createSlice({
   name: "hotel",
   initialState: {
-    hotels: loadData().hotels || dummyHotels,
+    hotels: [],
   },
   reducers: {
-    addHotel: (state, action) => {
+    setHotels: (state, action) => {
+      state.hotels = action.payload;
+    },
+    hotelAdded: (state, action) => {
       state.hotels.unshift(action.payload);
     },
-    updateHotel: (state, action) => {
+    hotelUpdated: (state, action) => {
       state.hotels = state.hotels.map((hotel) =>
         hotel.id === action.payload.id ? action.payload : hotel
       );
     },
-    deleteHotel: (state, action) => {
+    hotelDeleted: (state, action) => {
       state.hotels = state.hotels.filter((hotel) => hotel.id !== action.payload);
     },
   },
 });
 
-export const { addHotel, updateHotel, deleteHotel } = hotelSlice.actions;
+export const { setHotels, hotelAdded, hotelUpdated, hotelDeleted } = hotelSlice.actions;
+
+export const loadHotels = () => async (dispatch) => {
+  dispatch(setHotels(await getData("/hotels")));
+};
+
+export const addHotel = (hotel) => async (dispatch) => {
+  const newHotel = await postData("/hotels", hotel);
+  dispatch(hotelAdded(newHotel));
+  return newHotel;
+};
+
+export const updateHotel = (hotel) => async (dispatch) => {
+  const savedHotel = await putData(`/hotels/${hotel.id}`, hotel);
+  dispatch(hotelUpdated(savedHotel));
+};
+
+export const deleteHotel = (id) => async (dispatch) => {
+  await deleteData(`/hotels/${id}`);
+  dispatch(hotelDeleted(id));
+};
 
 export default hotelSlice.reducer;

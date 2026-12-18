@@ -41,7 +41,7 @@ function Booking() {
     setErrors({ ...errors, [name]: "" });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newErrors = {};
@@ -51,20 +51,17 @@ function Booking() {
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
-    const id = "JDZ" + String(Date.now()).slice(-8);
-    dispatch(
+    const newBooking = await dispatch(
       addBooking({
         ...form,
         ...bill,
-        id,
         userId: user.id,
         hotelId: hotel.id,
         hotelTitle: hotel.title,
         roomId: room.id,
-        status: "confirmed",
       })
     );
-    navigate(`/booking/${id}`, { replace: true });
+    navigate(`/booking/${newBooking.id}`, { replace: true });
   };
 
   return (

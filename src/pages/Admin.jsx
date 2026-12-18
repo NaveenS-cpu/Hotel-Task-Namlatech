@@ -26,8 +26,8 @@ function Admin() {
     hotel.title.toLowerCase().includes(search.trim().toLowerCase())
   );
 
-  const handleDelete = () => {
-    dispatch(deleteHotel(selectedHotel.id));
+  const handleDelete = async () => {
+    await dispatch(deleteHotel(selectedHotel.id));
     setSelectedHotel(null);
     setShowSuccess(true);
   };

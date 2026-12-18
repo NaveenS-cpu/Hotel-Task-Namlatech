@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -17,13 +18,47 @@ import MyBookings from "./pages/MyBookings";
 import NotFound from "./pages/NotFound";
 import Register from "./pages/Register";
 import Saved from "./pages/Saved";
+import { loadUsers } from "./redux/authSlice";
+import { loadBookings } from "./redux/bookingSlice";
+import { loadHotels } from "./redux/hotelSlice";
+import { loadReviews } from "./redux/reviewSlice";
 
 function App() {
   const { pathname } = useLocation();
+  const dispatch = useDispatch();
+  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  // get all the data from the server once
+  useEffect(() => {
+    Promise.all([
+      dispatch(loadHotels()),
+      dispatch(loadUsers()),
+      dispatch(loadBookings()),
+      dispatch(loadReviews()),
+    ])
+      .then(() => setStatus("done"))
+      .catch(() => setStatus("error"));
+  }, [dispatch]);
+
+  if (status !== "done") {
+    return (
+      <>
+        <Header />
+        <main className="container">
+          {status === "loading" ? (
+            <p>Loading hotels...</p>
+          ) : (
+            <p className="error">Could not load data. Please start the server with npm run dev.</p>
+          )}
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   return (
     <>

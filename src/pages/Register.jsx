@@ -7,7 +7,6 @@ import { register, selectUser } from "../redux/authSlice";
 import { isEmail, isPhone } from "../utils/validate";
 
 function Register() {
-  const users = useSelector((state) => state.auth.users);
   const currentUser = useSelector(selectUser);
   const dispatch = useDispatch();
   const location = useLocation();
@@ -37,11 +36,7 @@ function Register() {
 
     if (!form.name.trim()) newErrors.name = "Name is required";
 
-    if (!isEmail(email)) {
-      newErrors.email = "Enter a valid email";
-    } else if (users.some((user) => user.email === email)) {
-      newErrors.email = "This email is already registered";
-    }
+    if (!isEmail(email)) newErrors.email = "Enter a valid email";
 
     if (!isPhone(form.phone)) newErrors.phone = "Enter a 10 digit mobile number";
     if (form.password.length < 6) newErrors.password = "Use at least 6 characters";
@@ -50,24 +45,25 @@ function Register() {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newErrors = validate();
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
-    dispatch(
-      register({
-        id: Date.now(),
-        name: form.name.trim(),
-        email: form.email.trim().toLowerCase(),
-        phone: form.phone.trim(),
-        password: form.password,
-        role: "user",
-        saved: [],
-      })
-    );
+    try {
+      await dispatch(
+        register({
+          name: form.name.trim(),
+          email: form.email.trim().toLowerCase(),
+          phone: form.phone.trim(),
+          password: form.password,
+        })
+      );
+    } catch (err) {
+      setErrors({ email: err.message });
+    }
   };
 
   return (

@@ -65,8 +65,8 @@ function HotelList() {
     window.scrollTo(0, 0);
   };
 
-  const handleDelete = () => {
-    dispatch(deleteHotel(selectedHotel.id));
+  const handleDelete = async () => {
+    await dispatch(deleteHotel(selectedHotel.id));
     setSelectedHotel(null);
     setShowSuccess(true);
   };

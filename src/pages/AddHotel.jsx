@@ -8,9 +8,8 @@ function AddHotel() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleAdd = (hotel) => {
-    const newHotel = { ...hotel, id: Date.now() };
-    dispatch(addHotel(newHotel));
+  const handleAdd = async (hotel) => {
+    const newHotel = await dispatch(addHotel(hotel));
     navigate(`/hotel/${newHotel.id}`);
   };
 

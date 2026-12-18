@@ -42,7 +42,6 @@ function Reviews({ hotel }) {
 
     dispatch(
       addReview({
-        id: Date.now(),
         hotelId: hotel.id,
         userId: user.id,
         name: user.name,

@@ -1,4 +1,4 @@
-// makes the uploaded image smaller so it can be saved in localStorage
+// makes the uploaded image smaller before it is sent to the server
 function resizeImage(file) {
   return new Promise((resolve, reject) => {
     const img = new Image();
